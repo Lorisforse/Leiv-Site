@@ -8,3 +8,360 @@ Version: 1.0
 License: GNU General Public License v2 or later
 Text Domain: my_theme
 */
+
+/* ===== Design tokens ===== */
+:root {
+    --ff-base: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --clr-bg: #ffffff;
+    --clr-text: #0f172a;
+    /* blu-grigio scuro */
+    --clr-muted: #475569;
+    /* sottotitolo */
+    --clr-primary: #f59e0b;
+    /* arancio bottone */
+    --clr-primary-text: #ffffff;
+    --container: 1400px;
+    /* larghezza Figma */
+    --radius: 10px;
+    --shadow: 0 6px 18px rgba(0, 0, 0, .07);
+}
+
+/* ===== Reset leggero + base ===== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+/* evita che l'anchor finisca sotto la nav */
+body {
+    margin: 0;
+    font-family: var(--ff-base);
+    color: var(--clr-text);
+    background: var(--clr-bg);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: min(100% - 32px, var(--container));
+    margin-inline: auto;
+}
+
+/* ===== HERO ===== */
+.hero {
+    padding-block: clamp(64px, 12vw, 140px);
+    text-align: center;
+}
+
+.hero__title {
+    margin: 0 auto clamp(12px, 2.2vw, 20px);
+    font-weight: 800;
+    line-height: 1.12;
+    font-size: clamp(32px, 6vw, 64px);
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+}
+
+.hero__subtitle {
+    margin: 0 auto clamp(20px, 3vw, 32px);
+    font-size: clamp(16px, 2.2vw, 22px);
+    line-height: 1.5;
+    color: var(--clr-muted);
+    max-width: 40ch;
+}
+
+.hero__cta {
+    margin-block: clamp(16px, 3vw, 28px);
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 22px;
+    border-radius: var(--radius);
+    transition: transform .08s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.btn--primary {
+    background: var(--clr-primary);
+    color: var(--clr-primary-text);
+    box-shadow: var(--shadow);
+}
+
+.btn--primary:focus-visible,
+.btn--primary:hover {
+    transform: translateY(-1px);
+    opacity: .95;
+}
+
+.hero__note {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* ===== Contenitore contenuti ===== */
+.site-main {
+    display: block;
+}
+
+/* ===== NAVBAR fissa + blur (pill centrata) ===== */
+
+/* Header: strato fisso che tiene la “pill” centrata */
+.site-header {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+    /* non taglia ombre */
+}
+
+/* Compensazione Admin Bar di WordPress */
+.admin-bar .site-header {
+    top: calc(16px + 32px);
+}
+
+@media (max-width: 782px) {
+    .admin-bar .site-header {
+        top: calc(16px + 46px);
+    }
+}
+
+/* La “pill” vera e propria */
+.nav {
+    width: min(100% - 48px, 1100px);
+    margin: 0 auto;
+    padding: 10px 20px;
+    border-radius: 14px;
+
+    /* Blur */
+    background: rgba(255, 255, 255, .72);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    isolation: isolate;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .08);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Spazio top del contenuto, per non farlo finire sotto la nav fissa */
+body {
+    /* ...i tuoi stili già presenti... */
+    padding-top: 110px;
+    /* puoi regolare 96–120px in base alla tua pill */
+}
+
+/* Logo / Menu / CTA come li avevi */
+.nav__brand {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav__menu {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.nav__cta {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+/* Menu desktop */
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.menu>li>a {
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 600;
+    padding: 10px 8px;
+    border-radius: 8px;
+}
+
+.menu>li>a:hover,
+.menu>li>a:focus-visible {
+    background: rgba(0, 0, 0, .06);
+}
+
+.menu .current-menu-item>a,
+.menu .current_page_item>a,
+.menu .current-menu-ancestor>a {
+    background: rgba(0, 0, 0, .06);
+    border-radius: 8px;
+}
+
+/* Dropdown */
+.menu .menu-item-has-children {
+    position: relative;
+}
+
+.menu .menu-item-has-children>a::after {
+    content: "▾";
+    margin-left: 6px;
+    font-size: .9em;
+    opacity: .7;
+}
+
+.menu .sub-menu {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 180px;
+    background: rgba(255, 255, 255, .95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, .06);
+    border-radius: 10px;
+    padding: 8px;
+    display: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .08);
+    z-index: 1001;
+}
+
+.menu .sub-menu li a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.menu .sub-menu li a:hover {
+    background: rgba(0, 0, 0, .06);
+}
+
+.menu .menu-item-has-children:hover>.sub-menu {
+    display: block;
+}
+
+/* Toggle hamburger (mobile) */
+.nav__toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.nav__toggle-bar {
+    position: relative;
+    width: 22px;
+    height: 2px;
+    background: #0f172a;
+    display: block;
+}
+
+.nav__toggle-bar::before,
+.nav__toggle-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    background: #0f172a;
+}
+
+.nav__toggle-bar::before {
+    top: -6px;
+}
+
+.nav__toggle-bar::after {
+    top: 6px;
+}
+
+/* --- Mobile --- */
+@media (max-width: 992px) {
+    .nav {
+        width: min(100% - 28px, 100%);
+        padding: 10px 14px;
+        border-radius: 12px;
+    }
+
+    /* Mostra toggle */
+    .nav__toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Pannello menu mobile, nascosto di default */
+    .nav__menu {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: calc(16px + 56px);
+        /* gap + altezza approx pill mobile */
+        background: rgba(255, 255, 255, .92);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0, 0, 0, .06);
+        transform: translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease, transform .2s ease;
+        justify-content: flex-start;
+        z-index: 999;
+        /* sotto la pill, sopra i contenuti */
+    }
+
+    /* Stato aperto via JS */
+    .nav__menu.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Menu verticale */
+    .menu {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    /* Admin bar su mobile: sposta anche il pannello */
+    .admin-bar .nav__menu {
+        top: calc(16px + 56px + 46px);
+    }
+}
+
+/* Utility */
+.container.nav {
+    padding: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
