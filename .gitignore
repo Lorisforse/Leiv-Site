@@ -1,0 +1,9 @@
+# build locali
+node_modules/
+dist/
+*.map
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
