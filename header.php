@@ -21,16 +21,17 @@
     </a>
 
     <!-- MENU (WordPress) -->
-    <?php
-    wp_nav_menu([
-      'theme_location' => 'primary',
-      'container'      => 'nav',
-      'container_class'=> 'nav__menu',
-      'menu_class'     => 'menu',
-      'menu_id'        => 'primary-menu',
-      'fallback_cb'    => false
-    ]);
-    ?>
+<nav class="nav__menu" aria-label="Main">
+  <ul class="menu">
+    <li class="menu-item"><a href="#" tabindex="0">About me</a></li>
+    <li class="menu-item"><a href="#" tabindex="0">Work</a></li>
+    <li class="menu-item"><a href="#" tabindex="0">Testimonials</a></li>
+    <li class="menu-item menu-item-has-children">
+      <a href="#" aria-haspopup="true" aria-expanded="false">EN</a>
+    </li>
+  </ul>
+</nav>
+
 
     <!-- CTA -->
     <a class="btn btn--primary nav__cta" href="#contact">Hire me</a>
