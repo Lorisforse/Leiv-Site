@@ -24,6 +24,11 @@ Text Domain: my_theme
     --container: 1200px;
     --clr-bg: #ffffff;
     --clr-text: #0f172a;
+
+    --clr-section-alt: #EAF0EF;
+
+    --nav-height: 110px;
+    --anchor-respiro: 40px;
 }
 
 
@@ -34,7 +39,6 @@ Text Domain: my_theme
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
 }
 
 /* evita che l'anchor finisca sotto la nav */
@@ -117,6 +121,17 @@ img {
     --clr-btn-text: #F9F9FF;
     color: var(--clr-btn-text);
     /* colore testo fisso */
+}
+
+.hero .btn--primary {
+    font-size: 1.1rem;
+    /* testo più grande */
+    height: auto;
+    /* togli il vincolo di 40px dell’altro */
+    padding: 1rem 2rem;
+    /* più spazio attorno al testo */
+    border-radius: 14px;
+    /* opzionale: più morbido */
 }
 
 .btn--primary:visited,
@@ -402,4 +417,107 @@ body::after {
     content: "";
     display: block;
     height: 140vh;
+}
+
+/* ===== Sezioni generiche ===== */
+.section {
+    padding-block: clamp(56px, 8vw, 120px);
+}
+
+.section--muted {
+    background: var(--clr-section-alt);
+}
+
+/* Tipografia sezione */
+.section__eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    font: 600 0.9rem/1 var(--ff-base);
+    letter-spacing: .02em;
+    color: rgba(44, 62, 80, .7);
+}
+
+.section__title {
+    margin: 0 0 24px;
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: clamp(28px, 4.6vw, 56px);
+    line-height: 1.15;
+    color: var(--clr-hero-title, #1B232C);
+}
+
+.section__lead {
+    margin: 0 0 18px;
+    font: 500 clamp(16px, 2.2vw, 20px)/1.7 var(--ff-display);
+    color: var(--clr-hero-sub, #2C3E50);
+    max-width: 62ch;
+}
+
+.section__text {
+    margin: 0 0 14px;
+    font: 400 clamp(15px, 2vw, 18px)/1.8 var(--ff-base);
+    color: var(--clr-text);
+    max-width: 72ch;
+}
+
+
+/* === Utility === */
+.u-accent {
+    color: var(--clr-primary);
+}
+
+/* arancione CTA */
+.u-display {
+    /* stesso stile del titolo hero */
+    font-family: var(--ff-display);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: var(--clr-hero-title, #1B232C);
+}
+
+.u-display.xl {
+    font-size: clamp(36px, 7vw, 96px);
+}
+
+/* identico all'hero__title */
+.u-display.lg {
+    font-size: clamp(28px, 5vw, 44px);
+}
+
+/* per “and yes, I am Leiv.” */
+
+/* Paragrafi About = regular */
+.section__lead,
+.section__text {
+    font-weight: 400;
+}
+
+/* Solo le parole marcate <strong> più grasse */
+.section__lead strong,
+.section__text strong {
+    font-weight: 600;
+    /* semibold */
+}
+
+#about {
+    scroll-margin-top: var(--nav-height);
+    padding-top: var(--anchor-respiro);
+}
+
+/* Correzione con Admin Bar di WordPress */
+@media (min-width: 783px) {
+    .admin-bar #about {
+        scroll-margin-top: 172px;
+    }
+
+    /* 140 + 32 */
+}
+
+@media (max-width: 782px) {
+    .admin-bar #about {
+        scroll-margin-top: 186px;
+    }
+
+    /* 140 + 46 */
 }
