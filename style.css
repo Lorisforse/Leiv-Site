@@ -11,30 +11,16 @@ Text Domain: my_theme
 
 /* ===== Design tokens ===== */
 :root {
-    /* === Font display di Figma === */
+    --ff-base: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+    /* Display = Plus Jakarta Sans */
     --ff-display: "Plus Jakarta Sans", var(--ff-base);
 
-    /* === Colori Figma mappati a token semantici (senza toccare i tuoi) === */
-    --clr-hero-title: #1B232C;
-    /* titolo grande */
-    --clr-hero-sub: #2C3E50;
-    /* sottotitolo + testi nav */
-    --clr-hero-note: rgba(44, 62, 80, 0.5);
-
-    /* Se non l’avevi già, assicurati che il primary sia l’arancione Figma */
-    /* (se nel tuo tema c’è già --clr-primary corretto, lascia com’è) */
+    /* Colore CTA esatto da Figma */
     --clr-primary: #D86B00;
-    /* CTA "Hire me" */
 
-    /* Facoltativi: se li hai già, ignora. Servono solo come fallback */
-    --radius-lg: 24px;
-    /* pill header */
     --radius-md: 16px;
-    /* CTA grande */
-    --radius-sm: 12px;
-    /* CTA piccola */
     --clr-btn-text: #F9F9FF;
-
 }
 
 
@@ -79,19 +65,7 @@ img {
     margin: 0 auto;
 }
 
-/* H1: Figma specs (weight 800, 102px, line-height 120px, ls 0%) */
-.hero__title {
-    margin: 0 auto clamp(12px, 2.2vw, 20px);
-    font-family: var(--ff-display, "Plus Jakarta Sans"), var(--ff-base, system-ui);
-    font-weight: 800;
-    /* ExtraBold */
-    font-size: clamp(36px, 8vw, 102px);
-    line-height: 1.18;
-    /* ~120/102; responsive fallback */
-    letter-spacing: 0;
-    color: var(--clr-hero-title, #1B232C);
-    max-width: 18ch;
-}
+
 
 /* Sub e nota – coerenti con Figma */
 .hero__subtitle {
