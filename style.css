@@ -477,7 +477,7 @@ body::after {
 }
 
 .u-display.xl {
-    font-size: clamp(36px, 7vw, 96px);
+    font-size: clamp(44px, 7.5vw, 104px);
 }
 
 /* identico all'hero__title */
@@ -511,7 +511,6 @@ body::after {
         scroll-margin-top: 172px;
     }
 
-    /* 140 + 32 */
 }
 
 @media (max-width: 782px) {

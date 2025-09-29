@@ -13,7 +13,9 @@
     <h2 class="section__title u-display xl">
       <?php
         echo wp_kses_post(
-          "Leiv isn’t <span class='u-accent'>just</span> a person.<br>It’s a design system.<br>Built for teams."
+          "Leiv isn’t <span class='u-accent'>just</span> a person.<br>
+          It’s a design system.<br>
+          Built for teams."
         );
       ?>
     </h2>
@@ -21,21 +23,28 @@
     <p class="section__lead">
       <?php
         echo wp_kses_post(
-          "In <strong>Brussels</strong> and beyond, I deploy my design system to turn complexity into clarity, and ensure every team I join delivers breakthrough <strong>results</strong>."
+          "In <strong>Brussels</strong> and beyond, I deploy my design system<br>
+          to turn complexity into clarity, and ensure every team I join<br>
+          delivers breakthrough <strong>results</strong>."
         );
       ?>
     </p>
 
     <p class="section__lead">
-    <?php
+      <?php
         echo wp_kses_post(
-        "I’m not here to make things pretty. I’m here to make them <strong>indelible</strong>,"
+          "I’m not here to make things pretty.<br>
+          I’m here to make them <strong>indelible</strong>,"
         );
-    ?>
+      ?>
     </p>
 
     <p class="about__closing u-display lg">
-      <?php esc_html_e('and yes, I am Leiv.', 'my_theme'); ?>
+      <?php
+        echo wp_kses_post(
+          "and yes, I am Leiv."
+        );
+      ?>
     </p>
   </div>
 </section>
