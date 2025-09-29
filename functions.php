@@ -16,16 +16,18 @@ add_action('after_setup_theme', function () {
 
 // Enqueue CSS & JS del tema
 add_action('wp_enqueue_scripts', function () {
-  // CSS principale del tema
-  wp_enqueue_style('my-theme-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
+    // Font
+    wp_enqueue_style(
+        'my-theme-fonts',
+        'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap',
+        [],
+        null
+    );
 
-  // JS per il toggle mobile
-  wp_enqueue_script(
-    'my-theme-nav',
-    get_template_directory_uri() . '/assets/js/nav.js',
-    [],
-    wp_get_theme()->get('Version'),
-    true
-  );
+    // CSS principale (già esistente)
+    wp_enqueue_style('my-theme-style', get_stylesheet_uri(), ['my-theme-fonts'], wp_get_theme()->get('Version'));
+
+    // JS (separa app.js e nav.js come già hai in /assets/js)
+    wp_enqueue_script('my-theme-app', get_template_directory_uri() . '/assets/js/app.js', [], null, true);
+    wp_enqueue_script('my-theme-nav', get_template_directory_uri() . '/assets/js/nav.js', [], null, true);
 });
-

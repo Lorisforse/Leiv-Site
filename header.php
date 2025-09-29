@@ -16,30 +16,30 @@
   <div class="container nav">
     <!-- LOGO -->
     <a class="nav__brand" href="<?php echo esc_url(home_url('/')); ?>">
-      <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/logo.svg'); ?>"
-           alt="<?php bloginfo('name'); ?>" width="28" height="28" />
+      <img src="<?php echo esc_url(get_template_directory_uri().'/assets/img/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" width="28" height="28">
     </a>
 
-    <!-- MENU (WordPress) -->
-<nav class="nav__menu" aria-label="Main">
-  <ul class="menu">
-    <li class="menu-item"><a href="#" tabindex="0">About me</a></li>
-    <li class="menu-item"><a href="#" tabindex="0">Work</a></li>
-    <li class="menu-item"><a href="#" tabindex="0">Testimonials</a></li>
-    <li class="menu-item menu-item-has-children">
-      <a href="#" aria-haspopup="true" aria-expanded="false">EN</a>
-    </li>
-  </ul>
-</nav>
-
+    <!-- MENU -->
+    <nav class="nav__menu" aria-label="<?php esc_attr_e('Main menu','my_theme'); ?>">
+      <?php
+      wp_nav_menu([
+        'theme_location' => 'primary',
+        'container'      => false,
+        'menu_class'     => 'menu',
+        'fallback_cb'    => false,
+      ]);
+      ?>
+    </nav>
 
     <!-- CTA -->
-    <a class="btn btn--primary nav__cta" href="#contact">Hire me</a>
+    <div class="nav__cta">
+      <a class="btn btn--primary" href="#" aria-disabled="true">Hire me</a>
+    </div>
 
-    <!-- TOGGLE (mobile) -->
-    <button class="nav__toggle" aria-expanded="false" aria-controls="primary-menu">
-      <span class="nav__toggle-bar"></span>
-      <span class="sr-only">Menu</span>
+    <!-- Toggle mobile -->
+    <button class="nav__toggle" aria-controls="primary-menu" aria-expanded="false">
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="screen-reader-text"><?php _e('Menu','my_theme'); ?></span>
     </button>
   </div>
 </header>

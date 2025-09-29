@@ -11,20 +11,32 @@ Text Domain: my_theme
 
 /* ===== Design tokens ===== */
 :root {
-    --ff-base: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    --clr-bg: #ffffff;
-    --clr-text: #0f172a;
-    /* blu-grigio scuro */
-    --clr-muted: #475569;
-    /* sottotitolo */
+    /* === Font display di Figma === */
+    --ff-display: "Plus Jakarta Sans", var(--ff-base);
+
+    /* === Colori Figma mappati a token semantici (senza toccare i tuoi) === */
+    --clr-hero-title: #1B232C;
+    /* titolo grande */
+    --clr-hero-sub: #2C3E50;
+    /* sottotitolo + testi nav */
+    --clr-hero-note: rgba(44, 62, 80, 0.5);
+
+    /* Se non l’avevi già, assicurati che il primary sia l’arancione Figma */
+    /* (se nel tuo tema c’è già --clr-primary corretto, lascia com’è) */
     --clr-primary: #D86B00;
-    /* arancio bottone */
-    --clr-primary-text: #ffffff;
-    --container: 1400px;
-    /* larghezza Figma */
-    --radius: 10px;
-    --shadow: 0 6px 18px rgba(0, 0, 0, .07);
+    /* CTA "Hire me" */
+
+    /* Facoltativi: se li hai già, ignora. Servono solo come fallback */
+    --radius-lg: 24px;
+    /* pill header */
+    --radius-md: 16px;
+    /* CTA grande */
+    --radius-sm: 12px;
+    /* CTA piccola */
+    --clr-btn-text: #F9F9FF;
+
 }
+
 
 /* ===== Reset leggero + base ===== */
 * {
@@ -57,29 +69,59 @@ img {
 
 /* ===== HERO ===== */
 .hero {
-    padding-block: clamp(64px, 12vw, 140px);
+    padding-block: clamp(80px, 12vw, 160px);
     text-align: center;
+    /* Horizontal align: Center */
 }
 
+.hero .container {
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+/* H1: Figma specs (weight 800, 102px, line-height 120px, ls 0%) */
 .hero__title {
     margin: 0 auto clamp(12px, 2.2vw, 20px);
+    font-family: var(--ff-display, "Plus Jakarta Sans"), var(--ff-base, system-ui);
     font-weight: 800;
-    line-height: 1.12;
-    font-size: clamp(32px, 6vw, 64px);
-    letter-spacing: -0.02em;
+    /* ExtraBold */
+    font-size: clamp(36px, 8vw, 102px);
+    line-height: 1.18;
+    /* ~120/102; responsive fallback */
+    letter-spacing: 0;
+    color: var(--clr-hero-title, #1B232C);
     max-width: 18ch;
 }
 
+/* Sub e nota – coerenti con Figma */
 .hero__subtitle {
-    margin: 0 auto clamp(20px, 3vw, 32px);
-    font-size: clamp(16px, 2.2vw, 22px);
-    line-height: 1.5;
-    color: var(--clr-muted);
-    max-width: 40ch;
+    margin: 0 auto clamp(20px, 3vw, 28px);
+    font-family: var(--ff-display, "Plus Jakarta Sans"), var(--ff-base, system-ui);
+    font-weight: 500;
+    font-size: clamp(18px, 3.5vw, 48px);
+    line-height: 1.67;
+    /* ≈ 80/48 */
+    color: var(--clr-hero-sub, #2C3E50);
+    max-width: 28ch;
+    white-space: nowrap;
 }
 
-.hero__cta {
-    margin-block: clamp(16px, 3vw, 28px);
+.hero__note {
+    margin-top: 10px;
+    font-family: var(--ff-display, "Plus Jakarta Sans"), var(--ff-base, system-ui);
+    font-weight: 500;
+    font-size: clamp(14px, 2.2vw, 20px);
+    line-height: 1.6;
+    color: var(--clr-hero-note, rgba(44, 62, 80, .5));
+}
+
+/* Desktop: blocca i valori esatti richiesti */
+@media (min-width: 1200px) {
+    .hero__title {
+        font-size: 102px;
+        line-height: 120px;
+        /* valore Figma */
+    }
 }
 
 .btn {
@@ -92,21 +134,17 @@ img {
 }
 
 .btn--primary {
-    background: var(--clr-primary);
-    color: var(--clr-primary-text);
-    box-shadow: var(--shadow);
+    background: var(--clr-primary, #D86B00);
+    --clr-btn-text: #F9F9FF;
+    color: var(--clr-btn-text);
+    /* colore testo fisso */
 }
 
-.btn--primary:focus-visible,
-.btn--primary:hover {
-    transform: translateY(-1px);
-    opacity: .95;
-}
-
-.hero__note {
-    margin-top: 14px;
-    font-size: 14px;
-    color: #94a3b8;
+.btn--primary:visited,
+.btn--primary:hover,
+.btn--primary:focus {
+    color: var(--clr-btn-text);
+    text-decoration: none;
 }
 
 /* ===== Contenitore contenuti ===== */
@@ -295,12 +333,6 @@ body {
     font-weight: 700;
     text-decoration: none;
     transition: transform .06s ease, box-shadow .2s ease, background-color .2s ease;
-}
-
-.btn--primary {
-    background: var(--clr-primary);
-    color: var(--clr-primary-text);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 8px 18px rgba(245, 158, 11, .35);
 }
 
 .btn--primary:active {
