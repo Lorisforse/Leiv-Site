@@ -26,6 +26,7 @@
         'theme_location' => 'primary',
         'container'      => false,
         'menu_class'     => 'menu',
+        'menu_id'        => 'primary-menu',
         'fallback_cb'    => false,
       ]);
       ?>

@@ -21,6 +21,9 @@ Text Domain: my_theme
 
     --radius-md: 16px;
     --clr-btn-text: #F9F9FF;
+    --container: 1200px;
+    --clr-bg: #ffffff;
+    --clr-text: #0f172a;
 }
 
 
@@ -65,6 +68,25 @@ img {
     margin: 0 auto;
 }
 
+/* === HERO TITLE (base fluida) === */
+.hero__title {
+    margin: 0 auto clamp(12px, 2vw, 20px);
+    font-family: var(--ff-display, "Plus Jakarta Sans"), var(--ff-base, system-ui);
+    font-weight: 800;
+    font-size: clamp(36px, 7vw, 96px);
+    /* MIN, PREFERITO (vw), MAX */
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: var(--clr-hero-title, #1B232C);
+    /* niente max-width per evitare spezzature indesiderate */
+}
+
+/* Su tablet/desktop tienilo su una riga; su mobile lascia andare a capo */
+@media (min-width: 768px) {
+    .hero__title {
+        white-space: nowrap;
+    }
+}
 
 
 /* Sub e nota – coerenti con Figma */
@@ -89,23 +111,6 @@ img {
     color: var(--clr-hero-note, rgba(44, 62, 80, .5));
 }
 
-/* Desktop: blocca i valori esatti richiesti */
-@media (min-width: 1200px) {
-    .hero__title {
-        font-size: 102px;
-        line-height: 120px;
-        /* valore Figma */
-    }
-}
-
-.btn {
-    display: inline-block;
-    text-decoration: none;
-    font-weight: 700;
-    padding: 14px 22px;
-    border-radius: var(--radius);
-    transition: transform .08s ease, box-shadow .2s ease, opacity .2s ease;
-}
 
 .btn--primary {
     background: var(--clr-primary, #D86B00);
@@ -211,6 +216,12 @@ body {
     /* un po' più arioso */
 }
 
+/* Disabilita click sulle voci finte (#) */
+.menu a[href="#"] {
+    pointer-events: none;
+}
+
+
 .menu>li>a {
     text-decoration: none;
     color: #0f172a;
@@ -275,26 +286,11 @@ body {
 }
 
 /* Link finti: visivi ma non cliccabili */
-.menu>li>a {
-    pointer-events: none;
-    /* blocca il click */
-    cursor: default;
-    /* niente mano */
-}
 
 /* Mantieni l'effetto hover leggero per estetica (facoltativo) */
 .menu>li>a:hover {
     background: rgba(0, 0, 0, .06);
 }
-
-/* Triangolino su EN come nel mock (se serve rinforzo) */
-.menu .menu-item-has-children>a::after {
-    content: "▾";
-    margin-left: 6px;
-    font-size: .9em;
-    opacity: .7;
-}
-
 
 /* CTA pill più consistente come nel mock */
 .btn {
