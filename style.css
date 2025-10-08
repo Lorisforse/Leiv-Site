@@ -176,7 +176,7 @@ img {
     gap: 20px;
 
     /* estetica pillola */
-    border-radius: 9999px;
+    border-radius: 20px;
     background: rgba(255, 255, 255, .55);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     backdrop-filter: blur(18px) saturate(160%);
@@ -450,15 +450,25 @@ body::after {
     margin: 0 0 18px;
     font: 500 clamp(16px, 2.2vw, 20px)/1.7 var(--ff-display);
     color: var(--clr-hero-sub, #2C3E50);
-    max-width: 62ch;
+    max-width: 80ch;
 }
 
 .section__text {
     margin: 0 0 14px;
     font: 400 clamp(15px, 2vw, 18px)/1.8 var(--ff-base);
     color: var(--clr-text);
-    max-width: 72ch;
+    max-width: 90ch;
 }
+
+.section .container {
+    max-width: 1400px;
+}
+
+.section__lead,
+.section__text {
+    max-width: 100%;
+}
+
 
 
 /* === Utility === */
@@ -498,4 +508,36 @@ body::after {
 .section__text strong {
     font-weight: 600;
     /* semibold */
+}
+
+/* ===== Tipografia definitiva per sezione About ===== */
+.about .section__title {
+    font-size: clamp(44px, 5.5vw, 84px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    max-width: 20ch;
+}
+
+.about .section__lead {
+    font-size: clamp(22px, 2.8vw, 38px);
+    /* più grande */
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--clr-hero-sub, #2C3E50);
+    max-width: 70ch;
+    /* mantiene leggibilità */
+    letter-spacing: -0.005em;
+}
+
+/* ===== Frase finale ===== */
+.about .about__closing.u-display.lg {
+    display: block;
+    margin-top: clamp(40px, 6vw, 80px);
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: clamp(56px, 8vw, 120px);
+    /* più grande del titolo */
+    line-height: 1.1;
+    color: var(--clr-hero-title, #1B232C);
+    letter-spacing: -0.02em;
 }

@@ -17,7 +17,7 @@
   <div class="container nav">
     <!-- LOGO -->
     <a class="nav__brand" href="<?php echo esc_url(home_url('/')); ?>">
-      <img src="<?php echo esc_url(get_template_directory_uri().'/assets/img/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" width="28" height="28">
+      <img src="<?php echo esc_url(get_template_directory_uri().'/assets/img/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" width="36" height="36">
     </a>
 
     <!-- MENU -->
