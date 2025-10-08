@@ -541,3 +541,117 @@ body::after {
     color: var(--clr-hero-title, #1B232C);
     letter-spacing: -0.02em;
 }
+
+
+/* ===== WHAT I DO (full-width white background) ===== */
+
+.what-i-do {
+    background-color: #ffffff;
+    /* sfondo bianco identico all'hero */
+    width: 100vw;
+    /* copre tutto lo schermo, bordi inclusi */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding-block: clamp(56px, 8vw, 120px);
+    border: none;
+}
+
+.what-i-do .section__eyebrow {
+    display: block;
+    font-family: var(--ff-display);
+    /* Plus Jakarta Sans */
+    font-weight: 800;
+    /* Extra Bold */
+    font-size: clamp(32px, 4vw, 48px);
+    color: var(--clr-hero-title, #1B232C);
+    text-transform: uppercase;
+    margin-bottom: clamp(40px, 6vw, 64px);
+    letter-spacing: -0.015em;
+    /* leggera compressione come Figma */
+}
+
+
+/* mantieni il contenuto centrato */
+.what-i-do .container {
+    max-width: var(--container);
+    margin-inline: auto;
+    background: transparent;
+    padding-inline: 16px;
+}
+
+
+/* Titolo sezione */
+.what-i-do .section__eyebrow {
+    display: block;
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--clr-hero-title, #1B232C);
+    text-transform: uppercase;
+    margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+/* Lista elementi */
+.what-i-do__list {
+    display: grid;
+    gap: clamp(48px, 7vw, 80px);
+}
+
+/* Item singolo */
+.what-i-do__item {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(28px, 3vw, 48px);
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+    padding-bottom: clamp(32px, 4vw, 56px);
+}
+
+/* Numero arancione */
+.what-i-do__number {
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: clamp(56px, 6vw, 84px);
+    color: var(--clr-primary);
+    margin: 0;
+    line-height: 1;
+}
+
+/* Titolo accanto al numero */
+.what-i-do__title {
+    font-family: var(--ff-display);
+    /* Plus Jakarta Sans */
+    font-weight: 800;
+    /* Extra Bold */
+    font-size: clamp(40px, 5.5vw, 64px);
+    color: var(--clr-hero-title, #1B232C);
+    margin: 0 0 18px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+}
+
+
+/* Tag-box */
+.what-i-do__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.what-i-do__tags li {
+    font-family: var(--ff-base);
+    font-weight: 500;
+    font-size: clamp(14px, 2vw, 18px);
+    color: #1B232C;
+    background: #ffffff;
+    /* stesso bianco dello sfondo hero */
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 8px;
+    padding: 6px 12px;
+    white-space: nowrap;
+}
