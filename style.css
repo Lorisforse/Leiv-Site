@@ -499,24 +499,3 @@ body::after {
     font-weight: 600;
     /* semibold */
 }
-
-#about {
-    scroll-margin-top: var(--nav-height);
-    padding-top: var(--anchor-respiro);
-}
-
-/* Correzione con Admin Bar di WordPress */
-@media (min-width: 783px) {
-    .admin-bar #about {
-        scroll-margin-top: 172px;
-    }
-
-}
-
-@media (max-width: 782px) {
-    .admin-bar #about {
-        scroll-margin-top: 186px;
-    }
-
-    /* 140 + 46 */
-}

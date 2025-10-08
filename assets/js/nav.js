@@ -25,4 +25,24 @@
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ✅ Scroll fluido con offset dinamico
+    const scrollLinks = document.querySelectorAll('a[href^="#"]:not([href="#"])');
+    const headerOffset = () => {
+        const baseOffset = parseInt(header.dataset.anchorOffset) || 0;
+        const adminBarOffset = document.body.classList.contains('admin-bar') ? 32 : 0;
+        return baseOffset + adminBarOffset;
+    };
+
+    scrollLinks.forEach(link => {
+        link.addEventListener('click', e => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+
+            const offset = headerOffset();
+            const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        });
+    });
 })();

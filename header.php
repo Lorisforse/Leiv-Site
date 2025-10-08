@@ -2,7 +2,8 @@
 /**
  * Header
  */
-?><!doctype html>
+?>
+<!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
   <meta charset="<?php bloginfo('charset'); ?>">
@@ -12,7 +13,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<header class="site-header" role="banner">
+<header class="site-header" role="banner" data-anchor-offset="0">
   <div class="container nav">
     <!-- LOGO -->
     <a class="nav__brand" href="<?php echo esc_url(home_url('/')); ?>">
