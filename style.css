@@ -655,3 +655,149 @@ body::after {
     padding: 6px 12px;
     white-space: nowrap;
 }
+
+
+/* ===== WORK (My selection) ===== */
+.work {
+    background: #EAF0EF;
+}
+
+.work .section__eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: rgba(44, 62, 80, .7);
+}
+
+.work .section__title {
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 64px);
+    color: var(--clr-hero-title, #1B232C);
+    margin-bottom: 48px;
+}
+
+/* === Griglie === */
+.work__grid-top,
+.work__grid-bottom {
+    display: grid;
+    gap: 24px;
+}
+
+.work__grid-top {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 24px;
+}
+
+.work__grid-bottom {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 40px;
+}
+
+.work__item img {
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.work__item:hover img {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* === Riga centrale (nomi + tag) === */
+.work__info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    margin-top: 24px;
+}
+
+.work__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.work__info:first-child {
+    justify-content: flex-start;
+}
+
+.work__info:last-child {
+    justify-content: flex-start;
+    margin-left: 10px;
+    /* sposta EFRAG verso sinistra */
+}
+
+.work__info:last-child .work__tags {
+    margin-left: 60px;
+    /* sposta solo i tag verso destra */
+}
+
+/* Sposta molto più a destra i tag nell'ultima .work__info */
+.work__info:last-child .work__tags {
+    margin-left: 240px;
+}
+
+/* Allinea a destra gli ultimi 3 tag (UX/UI, Branding, efrag) */
+.work__info:last-child .work__tags {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Il terzo ultimo elemento prende lo spazio a sinistra,
+   spingendo se stesso e i due successivi verso destra */
+.work__info:last-child .work__tags>*:nth-last-child(3) {
+    margin-left: auto;
+}
+
+
+
+.work__title {
+    font-family: var(--ff-display);
+    font-weight: 700;
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--clr-hero-title, #1B232C);
+    white-space: nowrap;
+    margin: 0;
+}
+
+.work__tags {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/* Singolo tag */
+.work__tags li {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: clamp(12px, 1.6vw, 16px);
+    font-weight: 500;
+    color: var(--clr-hero-title, #1B232C);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 992px) {
+    .work__info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+}
+
+/* Sposta verso destra i tag del riquadro di sinistra (es. Serishop) senza toccare quello di destra (es. EFRAG) */
+@media (min-width: 1024px) {
+    .work__info:nth-child(odd) .work__tags {
+        margin-left: 290px;
+    }
+}
