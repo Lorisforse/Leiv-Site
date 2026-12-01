@@ -1,7 +1,9 @@
-# build locali
-node_modules/
-dist/
-*.map
+# file di lavoro della skill tasteskill (profilo di Chrome, candidati, schermate): solo in locale
+docs/.taste-skill/*
+!docs/.taste-skill/waivers.json
+docs/shots/
+# materiale grezzo (post Instagram di Leiv): solo in locale
+materiale/
 
 # editor / OS
 .vscode/

@@ -1,0 +1,7 @@
+[
+  {"check": "effects-fit", "target": "(the page)", "reason": "The client asked for the logo as a 3D cloud of particles in the hero, after a brainstorm on 3D sites; it stops off screen."},
+  {"check": "scroll-reveal", "target": "h2#services-h", "reason": "The client chose headings that write themselves as they come into view (01/12/2026); without script or with reduced motion they rest."},
+  {"check": "scroll-reveal", "target": "h2#about-h", "reason": "The client chose headings that write themselves as they come into view (01/12/2026); without script or with reduced motion they rest."},
+  {"check": "scroll-reveal", "target": "h2#request-h", "reason": "The client chose headings that write themselves as they come into view (01/12/2026); without script or with reduced motion they rest."},
+  {"check": "scroll-reveal", "target": "h2#close-h", "reason": "The client chose headings that write themselves as they come into view (01/12/2026); without script or with reduced motion they rest."}
+]

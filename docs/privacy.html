@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<!-- only this site's own files: no outside script and no script written in the page can run -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- seo -->
+<meta name="robots" content="noindex, nofollow"><!-- preview: remove when the texts and contacts are final, and robots.txt too -->
+<title>Privacy: Leiv, web designer in Brussels</title>
+<meta name="description" content="How the Leiv website handles your data: no cookies, no tracking, and the project form only opens your own email app.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Leiv">
+<meta property="og:title" content="Leiv: web and logo designer in Brussels">
+<meta property="og:description" content="Logos, websites and app screens, designed from one system.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- <link rel="canonical" href="https://[Leiv's domain]/"> once the domain is bought -->
+<!-- /seo -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e4e8; --p-ink: #16212c; --p-muted: #59626c;
+  --p-accent: #bf4f1c; --p-accent-ink: #ffffff; --p-action: #bf4f1c; --p-action-ink: #ffffff;
+  --p-inv-bg: #16212c; --p-inv-surface: #222d38; --p-inv-ink: #eef0f3; --p-inv-muted: #949aa1;
+  --p-inv-accent: #bf4f1c; --p-inv-accent-ink: #ffffff; --p-inv-action: #bf4f1c; --p-inv-action-ink: #ffffff;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<!-- the hero's entrance, the moments' guard and the loader flag, before the first paint (a file: the CSP allows no inline script) -->
+<script src="assets/sito-testa.js"></script>
+<style>
+/* the logo in the nav and footer: Leiv's own mark beside the name */
+.nav__logo img { width: 28px; height: 28px; display: block; }
+.nav__logo { gap: var(--s-2); }
+
+/* HERO: the words left, the logo as a cloud of particles right (no box: it stands on the page ground) */
+.hero--split .hero__media.logo3d { background: none; border-radius: 0; overflow: visible; }
+.logo3d { position: relative; touch-action: pan-y; }
+.logo3d > img, .logo3d > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.logo3d > img { object-fit: contain; padding: 12%; transition: opacity .5s var(--ease); }
+.logo3d > canvas { opacity: 0; transition: opacity .6s var(--ease); }
+.logo3d.is-live > canvas { opacity: 1; }
+.logo3d.is-live > img { opacity: 0; }
+@media (max-width: 1023px) {
+  .hero--split .hero__media.logo3d { min-height: 300px; }
+}
+@media (max-width: 639px) { .hero--split .hero__media.logo3d { min-height: 200px; } }
+
+/* services: rows beside the photograph of the row in view */
+#services .rows__name { font-family: var(--font-display); font-size: var(--t-card); }
+#services .rows li > p { margin: var(--s-1) 0 0; max-width: 44ch; }
+#services .frame { height: min(520px, 62svh); }
+@media (max-width: 1023px) { #services .frame { height: auto; aspect-ratio: 4 / 3; } }
+
+/* about: words left, one photograph right */
+/* a picture wall of two photographs, line to line */
+#about .wall { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 2px; margin-top: var(--s-8); height: min(380px, 42svh); border-radius: var(--r-lg); overflow: hidden; }
+#about .wall img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
+@media (max-width: 639px) { #about .wall { grid-template-columns: 1fr; height: auto; } #about .wall img { aspect-ratio: 4 / 3; } #about .wall img + img { display: none; } }
+
+/* the request form beside its short text */
+#request .form { margin-top: var(--s-7); }
+#request .frame { height: min(600px, 66svh); }
+@media (max-width: 1023px) { #request .frame { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+#request textarea { min-height: 128px; resize: vertical; }
+
+/* ORANGE DETAILS: the logo's orange chevron returns as a short line over each section heading and as the text selection */
+main > section:not(.hero) .section-head > h2, .mo-pc__text > h2 { position: relative; }
+main > section:not(.hero) .section-head > h2::before, .mo-pc__text > h2::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--s-5)); width: 32px; height: 3px; background: var(--p-accent); border-radius: 2px; }
+::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+
+/* ANIMATIONS (assets/sito.js): orange cursor, magnetic buttons, headings that write themselves */
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--p-accent); pointer-events: none; opacity: 0; transition: opacity .2s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background-color .25s, border-color .25s; border: 1.5px solid transparent; }
+.cursor.is-on { opacity: 1; }
+.cursor.is-big { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: transparent; border-color: var(--p-accent); }
+/* the kit's button transitions (motion.css) plus the magnet's translate */
+html:not([data-motion="off"]) .btn { transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease),
+  border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), transform var(--m-press) var(--m-ease),
+  translate .4s cubic-bezier(.2,.8,.2,1); }
+.js-titles h2 .w { display: inline-block; overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
+.js-titles h2 .w > span { display: inline-block; translate: 0 105%; transition: translate .7s cubic-bezier(.2,.75,.15,1); }
+.js-titles h2.is-in .w > span { translate: 0 0; }
+.js-titles h2::before { transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.75,.15,1); }
+.js-titles h2.is-in::before { transform: scaleX(1); }
+
+/* LOGOS: Leiv's marks in white on his logofolio slate; the tile turns orange under the pointer.
+   They come in once, cut open on a diagonal one after another (sito.js adds .is-in on the list). */
+.loghi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); }
+.loghi h3 { margin: var(--s-4) 0 var(--s-1); font-size: var(--t-card); }
+.loghi p { margin: 0; color: var(--muted); font-size: var(--t-small); }
+.logo-tile { margin: 0; aspect-ratio: 16 / 7; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-lg); background: #2a3642; transition: background-color .35s var(--ease); }
+.logo-tile img { width: 100%; height: 100%; object-fit: contain; padding: 2% 0; min-height: 0; transition: scale .5s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) { .loghi li:hover .logo-tile { background: var(--p-accent); } .loghi li:hover .logo-tile img { scale: 1.08; } }
+@media (min-width: 640px) and (max-width: 1023px) { #services { --h: 2; } }
+@media (max-width: 1023px) { .loghi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logo-tile { aspect-ratio: 4 / 3; } }
+@media (max-width: 639px) { .loghi { gap: var(--s-5) var(--s-3); } .logo-tile { aspect-ratio: 1; } .loghi p { font-size: 13px; } }
+.js-loghi .logo-tile { clip-path: polygon(0 0, 0 0, -45% 100%, -45% 100%); transition: clip-path .9s cubic-bezier(.65,0,.2,1) calc(var(--i) * 90ms), background-color .35s var(--ease); }
+.js-loghi .loghi.is-in .logo-tile { clip-path: polygon(0 0, 145% 0, 100% 100%, -45% 100%); }
+
+/* the label over the statement: as large as a lead line, with the orange line the section headings have */
+#system .t-label { position: relative; font-size: var(--t-lead); font-weight: 500; color: var(--muted); margin-bottom: var(--s-5); }
+#system .t-label::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--s-5)); width: 32px; height: 3px; background: var(--p-accent); border-radius: 2px; }
+
+/* LOADER (first visit only, at most a second): the two chevrons draw themselves, then the page shows.
+   Shown only when sito-testa.js sets html.has-loader: without script or with reduced motion it never appears. */
+.loader { display: none; }
+.has-loader .loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--p-bg); transition: opacity .35s var(--ease), visibility .35s; }
+.has-loader.loader-out .loader { opacity: 0; visibility: hidden; }
+.loader svg { width: 72px; height: 72px; }
+.loader path { fill: none; stroke: var(--p-ink); stroke-width: 1.2; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; animation: loader-draw .7s cubic-bezier(.6,0,.2,1) forwards; }
+.loader path:first-child { stroke: var(--p-accent); }
+.loader path + path { animation-delay: .12s; }
+@keyframes loader-draw { to { stroke-dashoffset: 0; } }
+</style>
+<style>.pagina .section{height:auto;padding-top:calc(var(--nav) + var(--s-8));padding-bottom:var(--s-9)}
+.footer--plain{height:auto}
+.testo{max-width:68ch;display:grid;gap:var(--s-4)}.testo h1{margin:0 0 var(--s-2)}.testo h2{margin:var(--s-6) 0 0;font-size:var(--t-h3)}
+.testo p,.testo ul{margin:0;line-height:1.6}.testo ul{padding-left:1.2em;display:grid;gap:var(--s-2)}</style>
+</head>
+<body class="pagina">
+<!-- type: service (a web designer is hired)
+     deal: hero split (dealt photo; replaced by the user's choice: the logo as a 3D cloud of particles, waived), nav nav-centre,
+     close close-type, footer footer-columns (dealt footer-visit: no door, dealt again), rhythm space, buttons block,
+     mark: Leiv's own logo. Palette from the logo (start.mjs brand): ground #eef0f3, ink #16212c, accent #bf4f1c
+     (the orange of Leiv's first draft against the logo's slate blue). Pairing red-hat.
+     moments: word-highlight (#system, the one brand line), pinned-chapters (#process, the three steps)
+     voice: plain-practical, first person ("I" for Leiv's work, "you" for what the client gets), short sentences, no puns. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="index.html#top">Skip to content</a>
+    <a class="nav__logo" href="index.html#top"><img src="assets/img/logo-accent.svg" alt="" width="28" height="28">Leiv</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="index.html#services">Services</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#logos">Logos</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#process">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#request">Request a project call</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section"><div class="wrap"><div class="testo">
+    <h1>Privacy</h1>
+    <p class="t-lead">This site sets no cookies, runs no analytics and loads nothing from other services. Fonts and pictures come from this server.</p>
+    <h2>The project form</h2>
+    <p>The form opens your own email app with your name, email and message filled in. Nothing is sent until you press send there, and nothing is stored on this site.</p>
+    <h2>Who looks after your data</h2>
+    <p>Leiv, xxx, Brussels. Email: xxx.</p>
+    <p>I keep project emails as long as we work together and for the time the law asks for invoices. You can ask to see, correct or delete them at any time, and you can complain to the Belgian Data Protection Authority.</p>
+    <h2>Server logs</h2>
+    <p>Like any web server, this one writes the address and time of each request to a log for security. Logs are deleted after 14 days.</p>
+  </div></div></section>
+</main>
+
+<footer class="footer closing footer--plain" id="contact" aria-label="Footer">
+  <div class="wrap">
+        <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="index.html#top"><img src="assets/img/logo-accent.svg" alt="" width="28" height="28">Leiv</a>
+          <p class="footer__lede">Logo design, web design and design systems in Brussels.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Work</h3><ul><li><a href="index.html#services">Services</a></li><li><a href="index.html#logos">Logos</a></li><li><a href="index.html#process">Process</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Studio</h3><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#request">Project call</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Leiv &nbsp; <a href="privacy.html">Privacy</a></span>
+        <details class="credits"><summary>Photographs via Unsplash</summary><p>Photographs from Unsplash, under the Unsplash License.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="assets/sito.js" defer></script>
+</body>
+</html>
