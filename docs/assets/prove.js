@@ -4,7 +4,8 @@
    3. the pen line: an orange Bezier path that comes out of the hero's "Request a project call" button at the first
       scroll and draws itself down the page, running in the side margins
       and crossing only in the empty space between the sections' content (never over words or logos). It holds still
-      with "Project steps" while that section is pinned, and ends by drawing a selection around the closing button.
+      with "Project steps" while that section is pinned, stepping down to the title of each step as it opens, and
+      ends by drawing a selection around the closing button.
    GSAP, ScrollTrigger and Lenis are in assets/vendor: the Content-Security-Policy accepts only this site's scripts.
    Reduced motion: no smooth scroll, the fan stands open, no pen line. */
 (function () {
@@ -106,7 +107,7 @@
 
     pins = [].map.call(document.querySelectorAll('[data-moment="pinned-chapters"].is-live'), function (s) {
       var r = s.getBoundingClientRect();
-      return { el: s, start: r.top + sy, len: Math.max(0, r.height - vh) };
+      return { el: s, start: r.top + sy, len: Math.max(0, r.height - vh), rels: [], dots: [] };
     });
     /* the drawing is as tall as the held page: moved down by the pins, it ends with the page and never lengthens it */
     var Hv = H - held(H);
@@ -195,7 +196,11 @@
       var a = el('rect', { x: p[0] - 4.5, y: p[1] - 4.5, width: 9, height: 9 }, gAnc);
       marks.push({ L: lengthAt(p[1]), a: a, h: hg });
     });
-    cur = held0(); draw(cur);
+    /* one anchor per step of a pinned section, placed on the line the first time its step opens */
+    pins.forEach(function (p) {
+      [].forEach.call(p.el.querySelectorAll('.mo-pc__step'), function () { p.dots.push(el('rect', { width: 9, height: 9 }, gAnc)); });
+    });
+    ys = null; draw();
   }
 
   /* the length of the line at a height: the samples run downward, so a binary search, then linear between two */
@@ -209,23 +214,49 @@
     return a[0] + (b[0] - a[0]) * f;
   }
 
-  /* the scroll with the pins' share cut out: the drawing follows this (smoothed), never the raw scroll */
-  function held0() { return scrollY - held(scrollY); }
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(a) { return a * a * (3 - 2 * a); }
+  /* the open step's title in a pinned section: its middle, measured from the top of the section's stage */
+  function stepRel(p) {
+    var stage = p.el.querySelector('.mo-pc__grid'), steps = [].slice.call(p.el.querySelectorAll('.mo-pc__step'));
+    var k = Math.max(0, steps.findIndex(function (x) { return x.classList.contains('is-on'); }));
+    var h = steps[k] && steps[k].querySelector('h3');
+    if (!stage || !h) return null;
+    var hr = h.getBoundingClientRect(), rel = hr.top + hr.height / 2 - stage.getBoundingClientRect().top;
+    p.rels[k] = rel;   /* kept fresh while open: the step settles after its text opens */
+    return { k: k, rel: rel };
+  }
 
-  /* From a scroll s (held), where the pen is:
+  /* Where the pen is, from the scroll (s: the scroll with the pins' share cut out):
      - the first fifth of a screen draws the start, out of the hero button into the margin;
      - then the tip sits at 62% of the screen (eased in from where the start ended), sliding to the screen's foot over
-       the last screen of scroll, so the selection round the closing button closes when the page ends. */
-  function draw(s) {
+       the last screen of scroll, so the selection round the closing button closes when the page ends;
+     - near a pinned section it eases to the height of the open step's title, steps down with each step while the
+       section holds, and eases back to 62% once it lets go.
+     The tip's height glides (ys), so it slides from one step's title to the next. */
+  var ys = null;
+  function draw() {
     if (!total) return;
-    pen.style.transform = 'translate3d(0,' + held(scrollY).toFixed(1) + 'px,0)';
+    var raw = scrollY, s = raw - held(raw);
+    pen.style.transform = 'translate3d(0,' + held(raw).toFixed(1) + 'px,0)';
     var vh = innerHeight, maxRaw = Math.max(1, document.documentElement.scrollHeight - vh), max = maxRaw - held(maxRaw);
     var s1 = startLen ? vh * 0.2 : 0, fs = startLen ? clamp01(s / s1) : 1;
-    var f = 0.62 + 0.38 * clamp01((s - (max - vh)) / vh), y = s + vh * f;
+    var f = 0.62 + 0.38 * clamp01((s - (max - vh)) / vh);
+    pins.forEach(function (p) {
+      var st = stepRel(p);
+      if (!st) return;
+      var r = st.rel / vh;
+      if (raw < p.start) f += (r - 0.62) * ease(clamp01((raw - (p.start - vh)) / vh));
+      else if (raw <= p.start + p.len) f = r;
+      else f += (r - 0.62) * (1 - ease(clamp01((raw - p.start - p.len) / vh)));
+    });
+    var y = s + vh * f;
     var off = (s1 + vh * 0.62) - startY;
     y -= off * clamp01(1 - (s - s1) / (vh * 0.7));
     if (s < s1) y = startY;
+    ys = ys == null ? y : ys + (y - ys) * 0.16;
+    if (Math.abs(y - ys) < 0.05) ys = y;
+    y = ys;
     if (startLen) {
       startPath.style.strokeDashoffset = (startLen * (1 - fs)).toFixed(2);
       if (startMark) startMark.classList.toggle('is-on', fs > 0);
@@ -244,17 +275,19 @@
     tip.setAttribute('cx', p.x.toFixed(1)); tip.setAttribute('cy', p.y.toFixed(1));
     tip.style.opacity = (fs > 0.01 && fe < 0.995) ? 1 : 0;
     marks.forEach(function (m) { var on = L >= m.L - 1; m.a.classList.toggle('is-on', on); m.h.classList.toggle('is-on', on); });
+    pins.forEach(function (pn) {
+      pn.dots.forEach(function (dot, i) {
+        var rel = pn.rels[i];
+        if (rel == null) { dot.classList.remove('is-on'); return; }
+        var dy = pn.start + rel, q = track.getPointAtLength(lengthAt(dy));
+        dot.setAttribute('x', (q.x - 4.5).toFixed(1)); dot.setAttribute('y', (dy - 4.5).toFixed(1));
+        dot.classList.toggle('is-on', y >= dy - 2);
+      });
+    });
   }
 
-  /* the pen follows the scroll with a short glide (the drawing, never the page: the pins stay exact) */
-  var cur = 0;
-  gsap.ticker.add(function () {
-    if (!total) return;
-    var t = held0();
-    cur += (t - cur) * 0.14;
-    if (Math.abs(t - cur) < 0.05) cur = t;
-    draw(cur);
-  });
+  /* every frame: the page is exact (the pins), the pen's height glides */
+  gsap.ticker.add(draw);
 
   ScrollTrigger.addEventListener('refresh', build);
   /* "Project steps" turns live (and two screens tall) after the kit's modules load: measure again then */

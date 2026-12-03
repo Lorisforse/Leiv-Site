@@ -51,8 +51,9 @@ python -X utf8 scripts/pagine.py      # dopo ogni modifica a docs/index.html
   - Scorrimento morbido con la rotella (Lenis; sul telefono resta lo scorrimento nativo).
   - **Linea della penna**: Bézier arancione che esce dal lato sinistro del tasto "Request a project call" della vetrina,
     scende nei margini e attraversa solo nello spazio vuoto tra i contenuti delle sezioni (misurato sul contenuto vero, non
-    sul padding: a 1850 px i loghi sforano), quadratini e maniglie dove passa; **ferma durante "Project steps"** (sezione
-    fissata: il disegno vive in uno spazio senza lo scorrimento del pin); finisce girando intorno al tasto della chiusura
+    sul padding: a 1850 px i loghi sforano), quadratini e maniglie dove passa; **durante "Project steps"** (sezione fissata:
+    il disegno vive in uno spazio senza lo scorrimento del pin) la punta si porta all'altezza del titolo della frase aperta
+    e scende di frase in frase (con un quadratino per ognuna), poi torna al 62% dello schermo; finisce girando intorno al tasto della chiusura
     con le 4 maniglie agli angoli. Scartati come partenza: logo 3D (2D contro 3D), lineetta arancione (si allunga al contrario).
   - **Ventaglio di campioni** coi colori del sito (LEIV 01–07) in "How I work": si apre mentre la frase si colora.
   - Scartati: tavole Figma che scorrono, griglia del logo che ruota, "da bozza a finito", tipografia che si stringe.
