@@ -45,6 +45,17 @@ python -X utf8 scripts/pagine.py      # dopo ogni modifica a docs/index.html
 - **Animazioni** (in `assets/sito.js`): cursore arancione che si allarga su link e foto, bottoni magnetici (solo computer,
   proprietà CSS `translate` per non toccare hover/press del kit), titoli che si scrivono parola per parola (deroghe
   `scroll-reveal` nel waivers.json). Con movimento ridotto tutto fermo.
+- **Effetti a scorrimento (03/12/2026, ispirati a fabiotinelli.it, in `assets/prove.js`)**: GSAP + ScrollTrigger + Lenis
+  serviti dal sito (`assets/vendor/`: la CSP vieta i CDN; GSAP licenza gratuita "standard", Lenis MIT). L'utente punta alla
+  qualità, non al peso: le librerie vanno bene.
+  - Scorrimento morbido con la rotella (Lenis; sul telefono resta lo scorrimento nativo).
+  - **Linea della penna**: Bézier arancione che esce dal lato sinistro del tasto "Request a project call" della vetrina,
+    scende nei margini e attraversa solo nello spazio vuoto tra i contenuti delle sezioni (misurato sul contenuto vero, non
+    sul padding: a 1850 px i loghi sforano), quadratini e maniglie dove passa; **ferma durante "Project steps"** (sezione
+    fissata: il disegno vive in uno spazio senza lo scorrimento del pin); finisce girando intorno al tasto della chiusura
+    con le 4 maniglie agli angoli. Scartati come partenza: logo 3D (2D contro 3D), lineetta arancione (si allunga al contrario).
+  - **Ventaglio di campioni** coi colori del sito (LEIV 01–07) in "How I work": si apre mentre la frase si colora.
+  - Scartati: tavole Figma che scorrono, griglia del logo che ruota, "da bozza a finito", tipografia che si stringe.
 - **Galleria loghi** (sezione `#logos`): 6 marchi dal post "Logofolio 2019" di Instagram @iamleiv, PNG bianchi su
   trasparente in `assets/img/loghi/` su schede #2a3642; entrano con un taglio diagonale, sotto il mouse il fondo diventa
   arancione. Descrizioni dalle sue slide. Non usati: Blophyt, SWIFT, LEIV.
